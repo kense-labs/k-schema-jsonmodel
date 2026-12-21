@@ -2,7 +2,7 @@ namespace model_rules;
 import std;
 import .model_val;
 import json; import .model_utf8;
-fn validate_diagnostic(code: i64) -> const u8[:] {
+inline fn validate_diagnostic(code: i64) -> const u8[:] {
     if code == 0 { return "ok"; } if code == 1 { return "invalid document"; } if code == 2 { return "unsupported constraint"; }
     if code == 3 { return "unresolved or cyclic reference"; } if code == 4 { return "schema size or depth limit"; }
     if code == 5 { return "wrong type"; } if code == 6 { return "required field missing"; } if code == 7 { return "unknown field"; } return "constraint violation";

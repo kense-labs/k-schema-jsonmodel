@@ -5,12 +5,12 @@ import .internal.model_val;
 import json;
 // path is a pointer into the expanded schema, not a sample instance.
 struct Field { path: u8[..1024], name: u8[..255], type_name: u8[..16], parent: i64, required: bool, nullable: bool, closed: bool }
-fn jsonmodel_diagnostic(rc: i64) -> const u8[:] {
+inline fn jsonmodel_diagnostic(rc: i64) -> const u8[:] {
     if rc == 9 { return "required property has no declared type"; }
     if rc == 10 { return "model field or path limit"; }
     return model_rules::validate_diagnostic(rc);
 }
-fn required(p: const model_val::Pool&, id: i64, name: const u8[:]) -> bool {
+inline fn required(p: const model_val::Pool&, id: i64, name: const u8[:]) -> bool {
     let items = model_val::obj_get(p, id, "required");
     for i in model_val::arr_len(p, items) { if model_val::as_str(p, model_val::arr_get(p, items, i)) == name { return true; } }
     return false;
