@@ -23,4 +23,7 @@ fn main() {
             }
         }
     } } } }
+    var mf: schema_jsonmodel::Field[>..] = []; var mp = str(""); var mpath = str("");
+    let mrc = schema_jsonmodel::infer_model("{\"type\":\"object\",\"required\":[\"a\"],\"properties\":{\"a\":{\"type\":\"integer\"},\"b\":{\"type\":\"string\"}}}", mf, mp, mpath);
+    law(k, true, mrc == 0 && schema_jsonmodel::find_field(mf, "#/properties/a") == 1, schema_jsonmodel::required_count(mf) == 2 && schema_jsonmodel::child_count(mf, 0) == 2);
 }

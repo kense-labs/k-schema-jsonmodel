@@ -33,6 +33,10 @@ fn main() {
     assert(schema_jsonmodel::infer_model(enum_schema, ef, ep, path) == 0);
     assert(schema_jsonmodel::read_sample(ep, "{\"k\":\"é中😀\"}", path) == 0);
     assert(schema_jsonmodel::read_sample(ep, "{\"k\":\"other\"}", path) == 8);
+    assert(schema_jsonmodel::find_field(fields, "#/properties/spec/items/properties/a~1b") == 4);
+    assert(schema_jsonmodel::find_field(fields, "#/missing") == -1);
+    assert(schema_jsonmodel::required_count(fields) == 3);
+    assert(schema_jsonmodel::child_count(fields, 0) == 2);
     exercise_val_branches();
     print("E2E OK");
 }

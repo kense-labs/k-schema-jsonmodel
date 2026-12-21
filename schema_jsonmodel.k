@@ -69,3 +69,23 @@ fn export_model(fields: const Field[:], out: u8[>..]&) {
     }
     out.push(93);
 }
+inline fn find_field(fields: const Field[:], path: const u8[:]) -> i64 {
+    for i in fields.len {
+        if fields[i].path[..] == path { return i; }
+    }
+    return -1;
+}
+inline fn required_count(fields: const Field[:]) -> i64 {
+    var n: i64 = 0;
+    for i in fields.len {
+        if fields[i].required { n += 1; }
+    }
+    return n;
+}
+inline fn child_count(fields: const Field[:], parent_idx: i64) -> i64 {
+    var n: i64 = 0;
+    for i in fields.len {
+        if fields[i].parent == parent_idx { n += 1; }
+    }
+    return n;
+}

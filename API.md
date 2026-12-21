@@ -1,15 +1,17 @@
-# 数据模型生成接口草案
+# API Reference (`schema_jsonmodel`)
 
-建议导入名为 `schema_jsonmodel`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `schema_jsonmodel`
 
-```text
-infer_model(input, options) -> Result
-jsonmodel_diagnostic(error) -> Diagnostic
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 契约定义及目标配置，首个夹具使用「为数据模型生成构造最小有效契约定义及目标配置，调用 infer_model。对照组覆盖嵌套引用和可选字段」 |
-| 成功 | 返回类型模型或生成文件，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。未解析引用需报告来源 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct Field { path: u8[..1024], name: u8[..255], type_name: u8[..16], parent: i64, required: bool, nullable: bool, closed: bool }`
+
+## Functions
+
+- `jsonmodel_diagnostic(rc: i64) -> const u8[:]` — Maps a numeric error code to its diagnostic message.
+- `infer_model(schema: const u8[:], fields: Field[>..]&, plan: u8[>..]&, path: u8[>..]&) -> i64` — Expands `schema`, infers the flattened `Field` tree into `fields`, and writes the normalized validator plan to `plan`.
+- `read_sample(plan: const u8[:], sample: const u8[:], path: u8[>..]&) -> i64` — Validates `sample` against `plan`.
+- `export_model(fields: const Field[:], out: u8[>..]&) ` — Serializes `fields` as a JSON array into `out`.
+- `find_field(fields: const Field[:], path: const u8[:]) -> i64` — Returns the index of the field with schema pointer `path`, or `-1`.
+- `required_count(fields: const Field[:]) -> i64` — Returns the number of fields marked `required`.
+- `child_count(fields: const Field[:], parent_idx: i64) -> i64` — Returns the number of direct children of `parent_idx`.

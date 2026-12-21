@@ -2,6 +2,12 @@
 
 All notable changes to `k-schema-jsonmodel` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `find_field`, `required_count`, and `child_count` to `schema_jsonmodel`.
+- Expanded `tests/e2e.k` and `verification/model.k` to cover the new APIs.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
